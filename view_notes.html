@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="www.thymleaf.org"
+ th:replace="~{base :: layout(~{::title} , ~{::section})}">
+<head>
+<meta charset="UTF-8">
+<title>view Notes</title>
+</head>
+<body>
+<section> 
+ <div class="container-fluid p-2">
+ <h4 class="text-center">View All Notes</h4>
+ 
+ 
+ <th:block th:if="${session.msg}">
+  <p class="fs-5 text-center text-success">[[${session.msg}]]</p>
+  
+    <th:block th:text="${@userServiceImpl.removeSessionMessage()}"></th:block>
+  </th:block>
+ 
+ 
+ <div class="row">
+ 
+ <div th:each="n:${notesList}" class="col-md-10 offset-md-1 mt-2">
+ 
+ 
+ <div class="card shadow p-1 mb-1 bg-body rounded">
+ <div class="card body">
+ <div class="text-center">
+ <i class="fa-solid fa-book fa-2x"></i>
+ </div>
+ 
+ <p class="fw-bold">[[${n.title}]]</p>
+ <p>[[${n.description}]]</p>
+ <p>Publish date :<span class="fw-bold text-primary">[[${n.date}]]</span></p>
+
+
+<!--    <center>  <p><h1>Java</h1></p></center>
+  <p>  Java is a widely used, high-level, object-oriented programming language and software platform developed by Sun Microsystems (now owned by Oracle). It's known for its platform independence (write once, run anywhere), making it suitable for a broad range of applications, including web, mobile, and enterprise software. </p>
+   <p> Date:28/04/2025</p>
+  
+  <center>  <p><h1>Python</h1></p></center>
+  <p> Python is a high-level, general-purpose programming language known for its readability and versatility. It's widely used in web development, data science, machine learning, and various other fields. Python is often described as an "easy-to-learn" language, making it popular among beginners and experienced programmers alike.  </p>
+   <p> Date:28/04/2025</p>
+   
+   <center>  <p><h1>Spring Framework</h1></p></center>
+  <p> The Spring Framework simplifies Java development and promotes good design practices, offering a comprehensive infrastructure for developing Java applications. It provides tools for creating both small-scale applications and large enterprise systems. Spring is not just a framework for building web applications but also an entire ecosystem that includes components for dependency injection, transaction management, AOP (Aspect-Oriented Programming), and much more. Its modularity means that developers can choose what parts of the framework to use based on project needs.  </p>
+   <p> Date:28/04/2025</p>
+   
+    <center>  <p><h1>Spring Security</h1></p></center>
+  <p>  Spring Security is a powerful authentication and authorization framework used to secure Java-based web applications. It easily integrates with Spring Boot and provides advanced security mechanisms such as OAuth2, JWT-based authentication, role-based access control, and protection against common vulnerabilities like CSRF, session fixation, and brute-force attacks. With the latest enhancements in Spring Security 6.4, developers can apply modern security configurations, reactive programming support, and improved password encoding strategies. This article provides an in-depth overview of Spring Security, its features, and its implementation using Maven dependencies.
+
+Core Concepts of Spring Security
+Spring Security is built on four core concepts:
+
+Authentication: Verifies the user’s identity.
+Authorization: Determines user permissions and access control.
+Password Storage: Securely manages password encoding and storage.
+Servlet Filters: Manages security filters to control requests. </p>
+   <p> Date:28/04/2025</p>
+  -->
+  
+  
+ <div class="text-center">
+ <a th:href="@{'editNotes/'+${n.id}}" class="btn btn-primary btn-sm">Edit</a>
+ <a th:href="@{'deleteNotes/'+${n.id}}" class="btn btn-danger btn-sm">Delete</a>
+ </div>
+ </div>
+ </div>
+ </div>
+ 
+  
+ 
+ </div>
+  <div class="row mt-3"> 
+  
+  <div class="col-md-4 offset-md-1 text-right p-3">
+  <p class="fw-bold">Total Notes : [[${totalElements}]]</p>
+  </div>
+ 
+  <div class="col-md-6"> 
+  <nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li th:if="${currentPage!=0}" class="page-item"><a class="page-link" th:href="@{'/user/viewNotes?pageNo='+${currentPage-1}}" >Previous</a></li>
+    
+    <li class="page-item" th:each="i:${#numbers.sequence(1,totalPages)}" th:classappend="${currentPage==i-1 ? 'active':''}">
+    <a th:href="@{'/user/viewNotes?pageNo='+${i-1}}" class="page-link"    >[[${i}]]</a></li>
+     
+    
+    
+    <li th:if="${currentPage+1!=totalPages}" class="page-item"><a class="page-link" th:href="@{'/user/viewNotes?pageNo='+${currentPage+1}}"   >Next</a></li>
+  </ul>
+</nav>
+   </div>
+  
+  </div>
+  </div>
+  
+ 
+</section>
+</body>
+</html>
